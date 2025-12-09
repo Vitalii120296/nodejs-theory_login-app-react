@@ -1,0 +1,41 @@
+.profile {}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  margin-block: 20px;
+  width: 350px;
+  align-items: center;
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.input {
+  width: 200px;
+  height: auto;
+  margin-bottom: 10px;
+  background-color: transparent;
+  border: none;
+  color: white;
+
+  &:target {
+    background-color: #fff;
+  }
+}
+
+.button {
+  width: 200px;
+  padding: 5px;
+  margin-top: 20px;
+  border-radius: 20px;
+  background-color: #322d2d;
+  transition: all .3s ease-in;
+
+  &:hover {
+    background: #110202;
+  }
+}

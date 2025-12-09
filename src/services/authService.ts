@@ -21,5 +21,13 @@ export const authService = {
 
   logout: () => client.post('/logout'),
 
+  resetPasswordToken: (email: string): Promise<AuthData> => {
+    return client.get(`/reset-password/${email}`);
+  },
+
+  resetPassword: (email: string, password: string, token: string): Promise<AuthData> => {
+    return client.post(`/reset-password/${email}/${token}`, { password });
+  },
+
   refresh: (): Promise<AuthData> => client.get('/refresh'),
 };

@@ -5,18 +5,7 @@ import cn from 'classnames';
 import { usePageError } from '../hooks/usePageError';
 import { useAuth } from '../components/AuthContext';
 import { AxiosError } from 'axios';
-
-const EMAIL_PATTERN = /^[\w.+-]+@([\w-]+\.){1,3}[\w-]{2,}$/;
-
-function validateEmail(value: string) {
-  if (!value) return 'Email is required';
-  if (!EMAIL_PATTERN.test(value)) return 'Email is not valid';
-}
-
-function validatePassword(value: string) {
-  if (!value) return 'Password is required';
-  if (value.length < 6) return 'At least 6 characters';
-}
+import { validateService } from '../services/validateService';
 
 export const LoginPage = () => {
   const navigate = useNavigate();
@@ -58,7 +47,7 @@ export const LoginPage = () => {
 
               <div className="control has-icons-left has-icons-right">
                 <Field
-                  validate={validateEmail}
+                  validate={validateService.validateEmail}
                   name="email"
                   type="email"
                   id="email"
@@ -90,7 +79,7 @@ export const LoginPage = () => {
 
               <div className="control has-icons-left has-icons-right">
                 <Field
-                  validate={validatePassword}
+                  validate={validateService.validatePassword}
                   name="password"
                   type="password"
                   id="password"
@@ -128,7 +117,8 @@ export const LoginPage = () => {
                 Log in
               </button>
             </div>
-            Do not have an account? <Link to="/sign-up">Sign up</Link>
+            Do not have an account? <Link to="/sign-up">Sign up</Link><br />
+            <Link to="/reset-password"> Reset password </Link>
           </Form>
         )}
       </Formik>

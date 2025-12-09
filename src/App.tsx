@@ -15,6 +15,10 @@ import { LoginPage } from './pages/LoginPage';
 import { RequireAuth } from './components/RequireAuth';
 import { UsersPage } from './pages/UsersPage';
 import { AxiosError } from 'axios';
+import { ResetPasswordPage } from './pages/ResetPasswordPage'
+import { RequireNonAuth } from './components/RequireNonAuth';
+import { ProfilePage } from './pages/ProfilePage/ProfilePage';
+import { ErrorPage } from './pages/ErrorPage';
 
 export function App() {
   const navigate = useNavigate();
@@ -55,6 +59,11 @@ export function App() {
           <NavLink to="/users" className="navbar-item">
             Users
           </NavLink>
+          {currentUser &&
+            <NavLink to="/profile" className="navbar-item">
+              Profile
+            </NavLink>
+          }
         </div>
 
         <div className="navbar-end">
@@ -100,9 +109,18 @@ export function App() {
             />
             <Route path="login" element={<LoginPage />} />
 
+            <Route path='/' element={<RequireNonAuth />} >
+              <Route path='reset-password' element={<ResetPasswordPage />} />
+              <Route
+                path='reset-password/:email/:resetPassToken'
+                element={<ResetPasswordPage />}
+              />
+            </Route>
             <Route path="/" element={<RequireAuth />}>
               <Route path="users" element={<UsersPage />} />
+              <Route path="profile" element={<ProfilePage />} />
             </Route>
+            <Route path="*" element={<ErrorPage />} />
           </Routes>
         </section>
 

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { useParams } from 'react-router-dom';
+import { Navigate, useParams } from 'react-router-dom';
 
 import { useAuth } from '../components/AuthContext';
 import { Loader } from '../components/Loader';
@@ -8,6 +8,7 @@ import { AxiosError } from 'axios';
 export const AccountActivationPage = () => {
   const [error, setError] = useState('');
   const [done, setDone] = useState(false);
+  const [redirect, setRedirect] = useState(false);
 
   const { activate } = useAuth();
   const { activationToken = '', email = '' } = useParams();
@@ -27,8 +28,22 @@ export const AccountActivationPage = () => {
       .finally(() => setDone(true));
   }, []);
 
+  useEffect(() => {
+    if (done) {
+      const timer = setTimeout(() => {
+        setRedirect(true);
+      }, 3000);
+
+      return () => clearTimeout(timer);
+    }
+  }, [done])
+
   if (!done) {
     return <Loader />;
+  }
+
+  if (redirect) {
+    return <Navigate to="/" replace />;
   }
 
   return (
