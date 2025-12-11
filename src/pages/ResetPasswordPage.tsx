@@ -47,7 +47,7 @@ export const ResetPasswordPage = () => {
                 setError(err.response?.data?.message ?? '');
               });
           } else {
-            return resetPassword(values.email, values.password, resetPassToken!)
+            return resetPassword(values.email, values.password, values.confirm, resetPassToken!)
               .then(() => {
                 setDone(true);
                 resetForm();

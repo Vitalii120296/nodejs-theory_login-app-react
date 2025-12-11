@@ -48,15 +48,16 @@ export const RegistrationPage = () => {
     <>
       <Formik
         initialValues={{
+          name: '',
           email: '',
           password: '',
         }}
         validateOnMount={true}
-        onSubmit={({ email, password }, formikHelpers) => {
+        onSubmit={({ name, email, password }, formikHelpers) => {
           formikHelpers.setSubmitting(true);
 
           authService
-            .register(email, password)
+            .register(name, email, password)
             .then(() => setRegistered(true))
             .catch((error: RegistrationError) => {
               if (error.message) setError(error.message);
@@ -76,6 +77,31 @@ export const RegistrationPage = () => {
           <Form className="box">
             <h1 className="title">Sign up</h1>
             <div className="field">
+              <label htmlFor="name" className="label">
+                Name
+              </label>
+
+              <div className="control has-icons-left has-icons-right">
+                <Field
+                  name="name"
+                  type="text"
+                  id="name"
+                  placeholder="John Smith"
+                  className={cn('input', {
+                    'is-danger': touched.name && errors.name,
+                  })}
+                />
+
+                <span className="icon is-small is-left">
+                  <i className="fa fa-envelope"></i>
+                </span>
+
+                {touched.email && errors.email && (
+                  <span className="icon is-small is-right has-text-danger">
+                    <i className="fas fa-exclamation-triangle"></i>
+                  </span>
+                )}
+              </div>
               <label htmlFor="email" className="label">
                 Email
               </label>

@@ -12,8 +12,8 @@ export const userService = {
     return httpClient.patch('/profile-data', data);
   },
 
-  changePassword(email: string, oldPassword: string, newPassword: string) {
-    return httpClient.patch(`/change-password/${email}`, { oldPassword, newPassword });
+  changePassword(email: string, oldPassword: string, newPassword: string, confirmPassword: string) {
+    return httpClient.patch(`/change-password/${email}`, { oldPassword, newPassword, confirmPassword });
   },
 
   changeEmail(email: string, password: string, newEmail: string) {

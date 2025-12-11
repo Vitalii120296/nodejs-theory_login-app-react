@@ -7,8 +7,8 @@ interface AuthData {
 }
 
 export const authService = {
-  register: (email: string, password: string) => {
-    return client.post('/registration', { email, password });
+  register: (name: string, email: string, password: string) => {
+    return client.post('/registration', { name, email, password });
   },
 
   activate: (token: string): Promise<AuthData> => {
@@ -25,8 +25,8 @@ export const authService = {
     return client.get(`/reset-password/${email}`);
   },
 
-  resetPassword: (email: string, password: string, token: string): Promise<AuthData> => {
-    return client.post(`/reset-password/${email}/${token}`, { password });
+  resetPassword: (email: string, password: string, confirmPassword: string, token: string): Promise<AuthData> => {
+    return client.post(`/reset-password/${email}/${token}`, { password, confirmPassword });
   },
 
   refresh: (): Promise<AuthData> => client.get('/refresh'),

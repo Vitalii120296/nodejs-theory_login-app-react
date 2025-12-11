@@ -63,7 +63,7 @@ export const ProfilePage = () => {
     }
 
     try {
-      await userService.changePassword(editableUser!.email!, oldPassword, newPassword);
+      await userService.changePassword(editableUser!.email!, oldPassword, newPassword, confirmPassword);
       alert('Password changed successfully');
 
       setOldPassword('');
