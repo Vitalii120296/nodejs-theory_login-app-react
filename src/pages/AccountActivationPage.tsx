@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Navigate, useParams } from 'react-router-dom';
+import { Navigate, useSearchParams } from 'react-router-dom';
 
 import { useAuth } from '../components/AuthContext';
 import { Loader } from '../components/Loader';
@@ -11,17 +11,18 @@ export const AccountActivationPage = () => {
   const [redirect, setRedirect] = useState(false);
 
   const { activate } = useAuth();
-  const { activationToken = '', email = '' } = useParams();
+  const [searchParams, _] = useSearchParams();
+  const activationToken = searchParams.get('token');
 
   useEffect(() => {
-    if (!activationToken || !email) {
+    if (!activationToken) {
       setError('Wrong activation link');
       setDone(true);
 
       return;
     }
 
-    activate(email, activationToken)
+    activate(activationToken)
       .catch((error: AxiosError<{ message?: string }>) => {
         setError(error.response?.data?.message ?? `Wrong activation link`);
       })

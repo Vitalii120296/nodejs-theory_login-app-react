@@ -11,8 +11,8 @@ export const authService = {
     return client.post('/registration', { email, password });
   },
 
-  activate: (email: string, token: string): Promise<AuthData> => {
-    return client.get(`/activation/${email}/${token}`);
+  activate: (token: string): Promise<AuthData> => {
+    return client.get(`/activation/?token=${token}`);
   },
 
   login: (email: string, password: string): Promise<AuthData> => {

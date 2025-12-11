@@ -104,7 +104,7 @@ export function App() {
             <Route path="/" element={<HomePage />} />
             <Route path="sign-up" element={<RegistrationPage />} />
             <Route
-              path="activate/:email/:activationToken"
+              path="activate"
               element={<AccountActivationPage />}
             />
             <Route path="login" element={<LoginPage />} />

@@ -8,7 +8,7 @@ const AuthContext = React.createContext({
   isChecked: false,
   currentUser: null as User | null,
   checkAuth: async () => { },
-  activate: async (_email: string, _token: string) => { },
+  activate: async (_token: string) => { },
   login: async (_email: string, _password: string) => { },
   logout: async () => { },
   resetPasswordToken: async (_email: string) => { },
@@ -27,8 +27,8 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
     await authService.resetPassword(email, password, token);
   }
 
-  async function activate(email: string, token: string) {
-    const { accessToken, user } = await authService.activate(email, token);
+  async function activate(token: string) {
+    const { accessToken, user } = await authService.activate(token);
 
     accessTokenService.save(accessToken);
     setCurrentUser(user);
